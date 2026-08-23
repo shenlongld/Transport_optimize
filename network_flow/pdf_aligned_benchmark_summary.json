@@ -1,0 +1,1161 @@
+{
+  "measurement": {
+    "environment": "conda transport",
+    "threads": 1,
+    "timing_clock": "time.perf_counter wall time around identical solver API boundaries",
+    "peak_memory": "same-process RSS sampled every 5 ms; delta is relative to each method start",
+    "data_loading_excluded": true,
+    "license_variable_limit": 2000
+  },
+  "benchmarks": [
+    {
+      "benchmark": "small",
+      "source_workbook": "D:\\运输优化\\SP-TSCFLP\\dataset\\dataset-50-5\\class_1\\data_1.xlsx",
+      "view": {
+        "plants": 6,
+        "depots": 8,
+        "customers": 20,
+        "binary_variables": 14,
+        "continuous_variables": 208,
+        "full_milp_variables": 222,
+        "full_milp_constraints": 42
+      },
+      "model_semantics": {
+        "binary_variables": [
+          "plant_open_x",
+          "depot_open_y"
+        ],
+        "continuous_variables": [
+          "plant_to_depot_u",
+          "depot_to_customer_v"
+        ],
+        "continuous_constraints": [
+          "plant_capacity",
+          "depot_capacity",
+          "depot_flow_balance",
+          "customer_exact_demand",
+          "flow_nonnegativity"
+        ],
+        "omitted_constraints": [],
+        "route_inventory_transfer_variables_present": false
+      },
+      "correctness": {
+        "all_optimal": true,
+        "objective_differences_from_full_milp": [
+          0.0,
+          2.9103830456733704e-11,
+          2.9103830456733704e-11
+        ],
+        "max_constraint_violations": [
+          1.4210854715202004e-14,
+          0.0,
+          1.4210854715202004e-14
+        ],
+        "tolerance": 1e-05,
+        "pass": true
+      },
+      "methods": [
+        {
+          "method": "Full Gurobi MILP",
+          "status": "OPTIMAL",
+          "objective": 97134.72590000002,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.03454909997526556,
+          "model_build_time_seconds": 0.003715300001204014,
+          "master_solve_time_seconds": 0.0,
+          "subproblem_build_time_seconds": 0.0,
+          "subproblem_solve_time_seconds": 0.0,
+          "cut_dual_solve_time_seconds": 0.0,
+          "pure_solve_time_seconds": 0.030468299984931946,
+          "cuts": 0,
+          "feasibility_cuts": 0,
+          "optimality_cuts": 0,
+          "benders_iterations": 0,
+          "open_plants": 2,
+          "open_depots": 3,
+          "costs": {
+            "fixed_plants": 40933.37,
+            "fixed_depots": 28494.690000000002,
+            "plant_to_depot": 10940.323,
+            "depot_to_customer": 16766.3429,
+            "transport": 27706.6659,
+            "total": 97134.7259
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 1.4210854715202004e-14,
+            "depot_flow_balance": 1.4210854715202004e-14,
+            "customer_demand": 1.7763568394002505e-15,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 1.4210854715202004e-14
+          },
+          "baseline_rss_mb": 99.57421875,
+          "peak_rss_mb": 107.06640625,
+          "peak_rss_delta_mb": 7.4921875
+        },
+        {
+          "method": "Benders+Gurobi LP",
+          "status": "OPTIMAL",
+          "objective": 97134.72589999999,
+          "final_gap": 5.992466687288754e-16,
+          "total_time_seconds": 0.04765010002302006,
+          "model_build_time_seconds": 0.002164800011087209,
+          "master_solve_time_seconds": 0.03274669998791069,
+          "subproblem_build_time_seconds": 0.0048445999855175614,
+          "subproblem_solve_time_seconds": 0.0015386997838504612,
+          "cut_dual_build_time_seconds": 0.0,
+          "cut_dual_solve_time_seconds": 0.0,
+          "pure_solve_time_seconds": 0.03428539977176115,
+          "cuts": 9,
+          "feasibility_cuts": 2,
+          "optimality_cuts": 7,
+          "benders_iterations": 9,
+          "open_plants": 2,
+          "open_depots": 3,
+          "costs": {
+            "fixed_plants": 40933.37,
+            "fixed_depots": 28494.690000000002,
+            "plant_to_depot": 10940.323,
+            "depot_to_customer": 16766.3429,
+            "transport": 27706.6659,
+            "total": 97134.7259
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 0.0,
+            "depot_flow_balance": 0.0,
+            "customer_demand": 0.0,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 0.0
+          },
+          "iteration_log": [
+            {
+              "iteration": 1,
+              "master_lb": 0.0,
+              "theta": 0.0,
+              "subproblem": "INFEASIBLE_CAPACITY_MIN_CUT"
+            },
+            {
+              "iteration": 2,
+              "master_lb": 69330.72,
+              "best_ub": 97178.4816,
+              "theta": 0.0,
+              "subproblem_objective": 27847.761599999998,
+              "cut_violation": 27847.761599999998
+            },
+            {
+              "iteration": 3,
+              "master_lb": 85034.3927,
+              "best_ub": 97178.4816,
+              "theta": 10710.462699999996,
+              "subproblem_objective": 27934.411199999995,
+              "cut_violation": 17223.9485
+            },
+            {
+              "iteration": 4,
+              "master_lb": 93987.2862,
+              "best_ub": 97178.4816,
+              "theta": 23042.506199999996,
+              "subproblem_objective": 27277.6178,
+              "cut_violation": 4235.111600000004
+            },
+            {
+              "iteration": 5,
+              "master_lb": 94908.4153,
+              "best_ub": 97178.4816,
+              "theta": 24395.255300000004,
+              "subproblem_objective": 27989.586,
+              "cut_violation": 3594.330699999995
+            },
+            {
+              "iteration": 6,
+              "master_lb": 96552.52129999998,
+              "best_ub": 97178.4816,
+              "theta": 26737.28129999997,
+              "subproblem_objective": 27589.07709999999,
+              "cut_violation": 851.7958000000217
+            },
+            {
+              "iteration": 7,
+              "master_lb": 96981.46780000001,
+              "best_ub": 97134.72589999999,
+              "theta": 27553.4078,
+              "subproblem_objective": 27706.665899999993,
+              "cut_violation": 153.25809999999183
+            },
+            {
+              "iteration": 8,
+              "master_lb": 97071.161,
+              "best_ub": 97134.72589999999,
+              "theta": 27218.800999999996,
+              "subproblem_objective": 27771.082899999994,
+              "cut_violation": 552.2818999999981
+            },
+            {
+              "iteration": 9,
+              "master_lb": 97134.72589999993,
+              "best_ub": 97134.72589999999,
+              "theta": 27706.66589999993,
+              "subproblem_objective": 27706.665899999993,
+              "cut_violation": 6.184563972055912e-11
+            }
+          ],
+          "fixed_point": null,
+          "baseline_rss_mb": 105.9921875,
+          "peak_rss_mb": 107.51953125,
+          "peak_rss_delta_mb": 1.52734375
+        },
+        {
+          "method": "Benders+OR-Tools Flow",
+          "status": "OPTIMAL",
+          "objective": 97134.72589999999,
+          "final_gap": 5.992466687288754e-16,
+          "total_time_seconds": 0.049947199993766844,
+          "model_build_time_seconds": 0.002473599975928664,
+          "master_solve_time_seconds": 0.03443870006594807,
+          "subproblem_build_time_seconds": 0.001206600049044937,
+          "subproblem_solve_time_seconds": 0.0005806999397464097,
+          "cut_dual_build_time_seconds": 0.004782999982126057,
+          "cut_dual_solve_time_seconds": 0.0015238000196404755,
+          "pure_solve_time_seconds": 0.036543200025334954,
+          "cuts": 9,
+          "feasibility_cuts": 2,
+          "optimality_cuts": 7,
+          "benders_iterations": 9,
+          "open_plants": 2,
+          "open_depots": 3,
+          "costs": {
+            "fixed_plants": 40933.37,
+            "fixed_depots": 28494.690000000002,
+            "plant_to_depot": 10940.323,
+            "depot_to_customer": 16766.3429,
+            "transport": 27706.6659,
+            "total": 97134.7259
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 1.4210854715202004e-14,
+            "depot_flow_balance": 1.4210854715202004e-14,
+            "customer_demand": 0.0,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 1.4210854715202004e-14
+          },
+          "iteration_log": [
+            {
+              "iteration": 1,
+              "master_lb": 0.0,
+              "theta": 0.0,
+              "subproblem": "INFEASIBLE_CAPACITY_MIN_CUT"
+            },
+            {
+              "iteration": 2,
+              "master_lb": 69330.72,
+              "best_ub": 97178.4816,
+              "theta": 0.0,
+              "subproblem_objective": 27847.7616,
+              "cut_violation": 27847.7616
+            },
+            {
+              "iteration": 3,
+              "master_lb": 85034.3927,
+              "best_ub": 97178.4816,
+              "theta": 10710.462699999996,
+              "subproblem_objective": 27934.4112,
+              "cut_violation": 17223.948500000002
+            },
+            {
+              "iteration": 4,
+              "master_lb": 93987.2862,
+              "best_ub": 97178.4816,
+              "theta": 23042.506199999996,
+              "subproblem_objective": 27277.6178,
+              "cut_violation": 4235.111600000004
+            },
+            {
+              "iteration": 5,
+              "master_lb": 94908.4153,
+              "best_ub": 97178.4816,
+              "theta": 24395.255300000004,
+              "subproblem_objective": 27989.586,
+              "cut_violation": 3594.330699999995
+            },
+            {
+              "iteration": 6,
+              "master_lb": 96552.52129999998,
+              "best_ub": 97178.4816,
+              "theta": 26737.28129999997,
+              "subproblem_objective": 27589.0771,
+              "cut_violation": 851.795800000029
+            },
+            {
+              "iteration": 7,
+              "master_lb": 96981.46780000001,
+              "best_ub": 97134.72589999999,
+              "theta": 27553.4078,
+              "subproblem_objective": 27706.6659,
+              "cut_violation": 153.2580999999991
+            },
+            {
+              "iteration": 8,
+              "master_lb": 97071.161,
+              "best_ub": 97134.72589999999,
+              "theta": 27218.800999999996,
+              "subproblem_objective": 27771.0829,
+              "cut_violation": 552.2819000000054
+            },
+            {
+              "iteration": 9,
+              "master_lb": 97134.72589999993,
+              "best_ub": 97134.72589999999,
+              "theta": 27706.66589999993,
+              "subproblem_objective": 27706.6659,
+              "cut_violation": 6.912159733474255e-11
+            }
+          ],
+          "fixed_point": {
+            "decimal_places": 2,
+            "quantity_scale": 100,
+            "unit_cost_scale": 100,
+            "objective_scale": 10000,
+            "lossless": true,
+            "int64_max": 9223372036854775807,
+            "objective_abs_bound": 320081766,
+            "max_arc_capacity_cost_product": 62455900,
+            "overflow_check_pass": true,
+            "lower_bound_edges_in_actual_model": 0
+          },
+          "baseline_rss_mb": 106.33984375,
+          "peak_rss_mb": 107.86328125,
+          "peak_rss_delta_mb": 1.5234375
+        }
+      ]
+    },
+    {
+      "benchmark": "medium",
+      "source_workbook": "D:\\运输优化\\SP-TSCFLP\\dataset\\dataset-50-5\\class_1\\data_1.xlsx",
+      "view": {
+        "plants": 10,
+        "depots": 15,
+        "customers": 50,
+        "binary_variables": 25,
+        "continuous_variables": 900,
+        "full_milp_variables": 925,
+        "full_milp_constraints": 90
+      },
+      "model_semantics": {
+        "binary_variables": [
+          "plant_open_x",
+          "depot_open_y"
+        ],
+        "continuous_variables": [
+          "plant_to_depot_u",
+          "depot_to_customer_v"
+        ],
+        "continuous_constraints": [
+          "plant_capacity",
+          "depot_capacity",
+          "depot_flow_balance",
+          "customer_exact_demand",
+          "flow_nonnegativity"
+        ],
+        "omitted_constraints": [],
+        "route_inventory_transfer_variables_present": false
+      },
+      "correctness": {
+        "all_optimal": true,
+        "objective_differences_from_full_milp": [
+          0.0,
+          1.4551915228366852e-10,
+          1.4551915228366852e-10
+        ],
+        "max_constraint_violations": [
+          3.694822225952521e-12,
+          2.842170943040401e-14,
+          2.842170943040401e-14
+        ],
+        "tolerance": 1e-05,
+        "pass": true
+      },
+      "methods": [
+        {
+          "method": "Full Gurobi MILP",
+          "status": "OPTIMAL",
+          "objective": 184790.31919999988,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.17864649998955429,
+          "model_build_time_seconds": 0.004137700016144663,
+          "master_solve_time_seconds": 0.0,
+          "subproblem_build_time_seconds": 0.0,
+          "subproblem_solve_time_seconds": 0.0,
+          "cut_dual_solve_time_seconds": 0.0,
+          "pure_solve_time_seconds": 0.1737905999762006,
+          "cuts": 0,
+          "feasibility_cuts": 0,
+          "optimality_cuts": 0,
+          "benders_iterations": 0,
+          "open_plants": 3,
+          "open_depots": 6,
+          "costs": {
+            "fixed_plants": 61157.31,
+            "fixed_depots": 55684.01,
+            "plant_to_depot": 27204.753599999865,
+            "depot_to_customer": 40744.245599999995,
+            "transport": 67948.99919999986,
+            "total": 184790.31919999988
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 3.694822225952521e-12,
+            "depot_flow_balance": 3.694822225952521e-12,
+            "customer_demand": 3.552713678800501e-15,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 3.694822225952521e-12
+          },
+          "baseline_rss_mb": 106.58203125,
+          "peak_rss_mb": 109.6171875,
+          "peak_rss_delta_mb": 3.03515625
+        },
+        {
+          "method": "Benders+Gurobi LP",
+          "status": "OPTIMAL",
+          "objective": 184790.31920000003,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.12752370000816882,
+          "model_build_time_seconds": 0.0024846000014804304,
+          "master_solve_time_seconds": 0.08264590002363548,
+          "subproblem_build_time_seconds": 0.013324300001841038,
+          "subproblem_solve_time_seconds": 0.0045286997919902205,
+          "cut_dual_build_time_seconds": 0.0,
+          "cut_dual_solve_time_seconds": 0.0,
+          "pure_solve_time_seconds": 0.0871745998156257,
+          "cuts": 11,
+          "feasibility_cuts": 2,
+          "optimality_cuts": 9,
+          "benders_iterations": 11,
+          "open_plants": 3,
+          "open_depots": 6,
+          "costs": {
+            "fixed_plants": 61157.31,
+            "fixed_depots": 55684.01,
+            "plant_to_depot": 27204.7536,
+            "depot_to_customer": 40744.2456,
+            "transport": 67948.9992,
+            "total": 184790.3192
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 2.842170943040401e-14,
+            "depot_flow_balance": 2.842170943040401e-14,
+            "customer_demand": 0.0,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 2.842170943040401e-14
+          },
+          "iteration_log": [
+            {
+              "iteration": 1,
+              "master_lb": 0.0,
+              "theta": 0.0,
+              "subproblem": "INFEASIBLE_CAPACITY_MIN_CUT"
+            },
+            {
+              "iteration": 2,
+              "master_lb": 116519.61000000002,
+              "best_ub": 185365.3131,
+              "theta": 0.0,
+              "subproblem_objective": 68845.70309999998,
+              "cut_violation": 68845.70309999998
+            },
+            {
+              "iteration": 3,
+              "master_lb": 167392.083,
+              "best_ub": 185365.3131,
+              "theta": 43786.87299999998,
+              "subproblem_objective": 67714.88020000001,
+              "cut_violation": 23928.007200000036
+            },
+            {
+              "iteration": 4,
+              "master_lb": 179387.93319999997,
+              "best_ub": 185365.3131,
+              "theta": 60521.533199999976,
+              "subproblem_objective": 68848.68020000002,
+              "cut_violation": 8327.14700000004
+            },
+            {
+              "iteration": 5,
+              "master_lb": 180966.4513,
+              "best_ub": 185365.3131,
+              "theta": 60521.031299999995,
+              "subproblem_objective": 68328.47280000003,
+              "cut_violation": 7807.441500000037
+            },
+            {
+              "iteration": 6,
+              "master_lb": 183940.9280999997,
+              "best_ub": 185365.3131,
+              "theta": 65758.3080999997,
+              "subproblem_objective": 67777.5567,
+              "cut_violation": 2019.2486000002973
+            },
+            {
+              "iteration": 7,
+              "master_lb": 184025.9943999999,
+              "best_ub": 184841.25400000002,
+              "theta": 67409.04439999991,
+              "subproblem_objective": 68224.304,
+              "cut_violation": 815.2596000000922
+            },
+            {
+              "iteration": 8,
+              "master_lb": 184385.2093,
+              "best_ub": 184841.25400000002,
+              "theta": 65612.91929999998,
+              "subproblem_objective": 67063.80450000003,
+              "cut_violation": 1450.885200000048
+            },
+            {
+              "iteration": 9,
+              "master_lb": 184419.6243999998,
+              "best_ub": 184841.25400000002,
+              "theta": 67171.65439999981,
+              "subproblem_objective": 67759.1915,
+              "cut_violation": 587.5371000001905
+            },
+            {
+              "iteration": 10,
+              "master_lb": 184599.1624999998,
+              "best_ub": 184790.31920000003,
+              "theta": 67757.84249999981,
+              "subproblem_objective": 67948.9992,
+              "cut_violation": 191.156700000196
+            },
+            {
+              "iteration": 11,
+              "master_lb": 184790.31920000003,
+              "best_ub": 184790.31920000003,
+              "theta": 67948.9992,
+              "subproblem_objective": 67948.9992,
+              "cut_violation": 0.0
+            }
+          ],
+          "fixed_point": null,
+          "baseline_rss_mb": 107.08984375,
+          "peak_rss_mb": 109.3359375,
+          "peak_rss_delta_mb": 2.24609375
+        },
+        {
+          "method": "Benders+OR-Tools Flow",
+          "status": "OPTIMAL",
+          "objective": 184790.31920000003,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.12364129995694384,
+          "model_build_time_seconds": 0.0026792999706231058,
+          "master_solve_time_seconds": 0.0820839999942109,
+          "subproblem_build_time_seconds": 0.005427100171800703,
+          "subproblem_solve_time_seconds": 0.0021622999338433146,
+          "cut_dual_build_time_seconds": 0.01365149999037385,
+          "cut_dual_solve_time_seconds": 0.004658699966967106,
+          "pure_solve_time_seconds": 0.08890499989502132,
+          "cuts": 11,
+          "feasibility_cuts": 2,
+          "optimality_cuts": 9,
+          "benders_iterations": 11,
+          "open_plants": 3,
+          "open_depots": 6,
+          "costs": {
+            "fixed_plants": 61157.31,
+            "fixed_depots": 55684.01,
+            "plant_to_depot": 27204.753599999996,
+            "depot_to_customer": 40744.245599999995,
+            "transport": 67948.99919999999,
+            "total": 184790.3192
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 2.842170943040401e-14,
+            "depot_flow_balance": 2.842170943040401e-14,
+            "customer_demand": 3.552713678800501e-15,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 2.842170943040401e-14
+          },
+          "iteration_log": [
+            {
+              "iteration": 1,
+              "master_lb": 0.0,
+              "theta": 0.0,
+              "subproblem": "INFEASIBLE_CAPACITY_MIN_CUT"
+            },
+            {
+              "iteration": 2,
+              "master_lb": 116519.61000000002,
+              "best_ub": 185365.31310000003,
+              "theta": 0.0,
+              "subproblem_objective": 68845.7031,
+              "cut_violation": 68845.7031
+            },
+            {
+              "iteration": 3,
+              "master_lb": 167392.083,
+              "best_ub": 185365.31310000003,
+              "theta": 43786.87299999998,
+              "subproblem_objective": 67714.8802,
+              "cut_violation": 23928.007200000022
+            },
+            {
+              "iteration": 4,
+              "master_lb": 179387.93319999997,
+              "best_ub": 185365.31310000003,
+              "theta": 60521.533199999976,
+              "subproblem_objective": 68848.6802,
+              "cut_violation": 8327.147000000026
+            },
+            {
+              "iteration": 5,
+              "master_lb": 180966.4513,
+              "best_ub": 185365.31310000003,
+              "theta": 60521.031299999995,
+              "subproblem_objective": 68328.4728,
+              "cut_violation": 7807.441500000008
+            },
+            {
+              "iteration": 6,
+              "master_lb": 183940.9280999997,
+              "best_ub": 185365.31310000003,
+              "theta": 65758.3080999997,
+              "subproblem_objective": 67777.5567,
+              "cut_violation": 2019.2486000002973
+            },
+            {
+              "iteration": 7,
+              "master_lb": 184025.9943999999,
+              "best_ub": 184841.25400000002,
+              "theta": 67409.04439999991,
+              "subproblem_objective": 68224.304,
+              "cut_violation": 815.2596000000922
+            },
+            {
+              "iteration": 8,
+              "master_lb": 184385.2093,
+              "best_ub": 184841.25400000002,
+              "theta": 65612.91929999998,
+              "subproblem_objective": 67063.8045,
+              "cut_violation": 1450.8852000000188
+            },
+            {
+              "iteration": 9,
+              "master_lb": 184419.6243999998,
+              "best_ub": 184841.25400000002,
+              "theta": 67171.65439999981,
+              "subproblem_objective": 67759.1915,
+              "cut_violation": 587.5371000001905
+            },
+            {
+              "iteration": 10,
+              "master_lb": 184599.1624999998,
+              "best_ub": 184790.31920000003,
+              "theta": 67757.84249999981,
+              "subproblem_objective": 67948.9992,
+              "cut_violation": 191.156700000196
+            },
+            {
+              "iteration": 11,
+              "master_lb": 184790.31920000003,
+              "best_ub": 184790.31920000003,
+              "theta": 67948.9992,
+              "subproblem_objective": 67948.9992,
+              "cut_violation": 0.0
+            }
+          ],
+          "fixed_point": {
+            "decimal_places": 2,
+            "quantity_scale": 100,
+            "unit_cost_scale": 100,
+            "objective_scale": 10000,
+            "lossless": true,
+            "int64_max": 9223372036854775807,
+            "objective_abs_bound": 794966816,
+            "max_arc_capacity_cost_product": 64604760,
+            "overflow_check_pass": true,
+            "lower_bound_edges_in_actual_model": 0
+          },
+          "baseline_rss_mb": 106.58984375,
+          "peak_rss_mb": 109.20703125,
+          "peak_rss_delta_mb": 2.6171875
+        }
+      ]
+    },
+    {
+      "benchmark": "large",
+      "source_workbook": "D:\\运输优化\\SP-TSCFLP\\dataset\\dataset-50-5\\class_1\\data_1.xlsx",
+      "view": {
+        "plants": 14,
+        "depots": 22,
+        "customers": 74,
+        "binary_variables": 36,
+        "continuous_variables": 1936,
+        "full_milp_variables": 1972,
+        "full_milp_constraints": 132
+      },
+      "model_semantics": {
+        "binary_variables": [
+          "plant_open_x",
+          "depot_open_y"
+        ],
+        "continuous_variables": [
+          "plant_to_depot_u",
+          "depot_to_customer_v"
+        ],
+        "continuous_constraints": [
+          "plant_capacity",
+          "depot_capacity",
+          "depot_flow_balance",
+          "customer_exact_demand",
+          "flow_nonnegativity"
+        ],
+        "omitted_constraints": [],
+        "route_inventory_transfer_variables_present": false
+      },
+      "correctness": {
+        "all_optimal": true,
+        "objective_differences_from_full_milp": [
+          0.0,
+          5.820766091346741e-11,
+          5.820766091346741e-11
+        ],
+        "max_constraint_violations": [
+          5.684341886080802e-14,
+          2.842170943040401e-14,
+          2.842170943040401e-14
+        ],
+        "tolerance": 1e-05,
+        "pass": true
+      },
+      "methods": [
+        {
+          "method": "Full Gurobi MILP",
+          "status": "OPTIMAL",
+          "objective": 275123.5296,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.21695159998489544,
+          "model_build_time_seconds": 0.005903500015847385,
+          "master_solve_time_seconds": 0.0,
+          "subproblem_build_time_seconds": 0.0,
+          "subproblem_solve_time_seconds": 0.0,
+          "cut_dual_solve_time_seconds": 0.0,
+          "pure_solve_time_seconds": 0.21020359999965876,
+          "cuts": 0,
+          "feasibility_cuts": 0,
+          "optimality_cuts": 0,
+          "benders_iterations": 0,
+          "open_plants": 4,
+          "open_depots": 8,
+          "costs": {
+            "fixed_plants": 96184.98,
+            "fixed_depots": 77801.23999999999,
+            "plant_to_depot": 40122.7506,
+            "depot_to_customer": 61014.559,
+            "transport": 101137.30960000001,
+            "total": 275123.52959999995
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 5.684341886080802e-14,
+            "depot_flow_balance": 2.842170943040401e-14,
+            "customer_demand": 1.5987211554602254e-14,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 5.684341886080802e-14
+          },
+          "baseline_rss_mb": 106.73046875,
+          "peak_rss_mb": 112.58984375,
+          "peak_rss_delta_mb": 5.859375
+        },
+        {
+          "method": "Benders+Gurobi LP",
+          "status": "OPTIMAL",
+          "objective": 275123.52959999995,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.13080069998977706,
+          "model_build_time_seconds": 0.0025551000144332647,
+          "master_solve_time_seconds": 0.06494270003167912,
+          "subproblem_build_time_seconds": 0.028307000000495464,
+          "subproblem_solve_time_seconds": 0.007042800076305866,
+          "cut_dual_build_time_seconds": 0.0,
+          "cut_dual_solve_time_seconds": 0.0,
+          "pure_solve_time_seconds": 0.07198550010798499,
+          "cuts": 7,
+          "feasibility_cuts": 2,
+          "optimality_cuts": 5,
+          "benders_iterations": 7,
+          "open_plants": 4,
+          "open_depots": 8,
+          "costs": {
+            "fixed_plants": 96184.98,
+            "fixed_depots": 77801.23999999999,
+            "plant_to_depot": 40122.7506,
+            "depot_to_customer": 61014.55900000001,
+            "transport": 101137.30960000001,
+            "total": 275123.5296
+          },
+          "constraint_violations": {
+            "plant_capacity": 0.0,
+            "depot_capacity": 2.842170943040401e-14,
+            "depot_flow_balance": 2.842170943040401e-14,
+            "customer_demand": 0.0,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 2.842170943040401e-14
+          },
+          "iteration_log": [
+            {
+              "iteration": 1,
+              "master_lb": 0.0,
+              "theta": 0.0,
+              "subproblem": "INFEASIBLE_CAPACITY_MIN_CUT"
+            },
+            {
+              "iteration": 2,
+              "master_lb": 173986.22,
+              "best_ub": 275123.52959999995,
+              "theta": 0.0,
+              "subproblem_objective": 101137.30959999998,
+              "cut_violation": 101137.30959999998
+            },
+            {
+              "iteration": 3,
+              "master_lb": 257773.94860000003,
+              "best_ub": 275123.52959999995,
+              "theta": 73442.46860000004,
+              "subproblem_objective": 101830.21529999998,
+              "cut_violation": 28387.746699999945
+            },
+            {
+              "iteration": 4,
+              "master_lb": 271091.50430000003,
+              "best_ub": 275123.52959999995,
+              "theta": 89584.44430000003,
+              "subproblem_objective": 101186.29759999999,
+              "cut_violation": 11601.853299999959
+            },
+            {
+              "iteration": 5,
+              "master_lb": 273298.6988,
+              "best_ub": 275123.52959999995,
+              "theta": 94048.51879999999,
+              "subproblem_objective": 100716.099,
+              "cut_violation": 6667.580200000011
+            },
+            {
+              "iteration": 6,
+              "master_lb": 274395.73339999997,
+              "best_ub": 275123.52959999995,
+              "theta": 99883.38339999999,
+              "subproblem_objective": 100855.67290000002,
+              "cut_violation": 972.289500000028
+            },
+            {
+              "iteration": 7,
+              "master_lb": 275123.5296,
+              "best_ub": 275123.52959999995,
+              "theta": 101137.30960000002,
+              "subproblem_objective": 101137.30959999998,
+              "cut_violation": -4.3655745685100555e-11
+            }
+          ],
+          "fixed_point": null,
+          "baseline_rss_mb": 107.328125,
+          "peak_rss_mb": 110.9375,
+          "peak_rss_delta_mb": 3.609375
+        },
+        {
+          "method": "Benders+OR-Tools Flow",
+          "status": "OPTIMAL",
+          "objective": 275123.52959999995,
+          "final_gap": 0.0,
+          "total_time_seconds": 0.12475389998871833,
+          "model_build_time_seconds": 0.002786399971228093,
+          "master_solve_time_seconds": 0.062137800035998225,
+          "subproblem_build_time_seconds": 0.006015100050717592,
+          "subproblem_solve_time_seconds": 0.002356400014832616,
+          "cut_dual_build_time_seconds": 0.028438899957109243,
+          "cut_dual_solve_time_seconds": 0.0072345000808127224,
+          "pure_solve_time_seconds": 0.07172870013164356,
+          "cuts": 7,
+          "feasibility_cuts": 2,
+          "optimality_cuts": 5,
+          "benders_iterations": 7,
+          "open_plants": 4,
+          "open_depots": 8,
+          "costs": {
+            "fixed_plants": 96184.98,
+            "fixed_depots": 77801.23999999999,
+            "plant_to_depot": 40122.7506,
+            "depot_to_customer": 61014.55900000001,
+            "transport": 101137.30960000001,
+            "total": 275123.5296
+          },
+          "constraint_violations": {
+            "plant_capacity": 2.842170943040401e-14,
+            "depot_capacity": 2.842170943040401e-14,
+            "depot_flow_balance": 2.842170943040401e-14,
+            "customer_demand": 0.0,
+            "u_nonnegative": 0.0,
+            "v_nonnegative": 0.0,
+            "max": 2.842170943040401e-14
+          },
+          "iteration_log": [
+            {
+              "iteration": 1,
+              "master_lb": 0.0,
+              "theta": 0.0,
+              "subproblem": "INFEASIBLE_CAPACITY_MIN_CUT"
+            },
+            {
+              "iteration": 2,
+              "master_lb": 173986.22,
+              "best_ub": 275123.52959999995,
+              "theta": 0.0,
+              "subproblem_objective": 101137.3096,
+              "cut_violation": 101137.3096
+            },
+            {
+              "iteration": 3,
+              "master_lb": 257773.94860000003,
+              "best_ub": 275123.52959999995,
+              "theta": 73442.46860000004,
+              "subproblem_objective": 101830.2153,
+              "cut_violation": 28387.74669999996
+            },
+            {
+              "iteration": 4,
+              "master_lb": 271091.50430000003,
+              "best_ub": 275123.52959999995,
+              "theta": 89584.44430000003,
+              "subproblem_objective": 101186.2976,
+              "cut_violation": 11601.853299999973
+            },
+            {
+              "iteration": 5,
+              "master_lb": 273298.6988,
+              "best_ub": 275123.52959999995,
+              "theta": 94048.51879999999,
+              "subproblem_objective": 100716.099,
+              "cut_violation": 6667.580200000011
+            },
+            {
+              "iteration": 6,
+              "master_lb": 274395.73339999997,
+              "best_ub": 275123.52959999995,
+              "theta": 99883.38339999999,
+              "subproblem_objective": 100855.6729,
+              "cut_violation": 972.2895000000135
+            },
+            {
+              "iteration": 7,
+              "master_lb": 275123.5296,
+              "best_ub": 275123.52959999995,
+              "theta": 101137.30960000002,
+              "subproblem_objective": 101137.3096,
+              "cut_violation": -2.9103830456733704e-11
+            }
+          ],
+          "fixed_point": {
+            "decimal_places": 2,
+            "quantity_scale": 100,
+            "unit_cost_scale": 100,
+            "objective_scale": 10000,
+            "lossless": true,
+            "int64_max": 9223372036854775807,
+            "objective_abs_bound": 1193241936,
+            "max_arc_capacity_cost_product": 64604760,
+            "overflow_check_pass": true,
+            "lower_bound_edges_in_actual_model": 0
+          },
+          "baseline_rss_mb": 107.86328125,
+          "peak_rss_mb": 110.796875,
+          "peak_rss_delta_mb": 2.93359375
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "benchmark": "small",
+      "full_milp_variables": 222,
+      "method": "Full Gurobi MILP",
+      "status": "OPTIMAL",
+      "objective": 97134.72590000002,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.03454909997526556,
+      "master_solve_time_seconds": 0.0,
+      "subproblem_build_time_seconds": 0.0,
+      "subproblem_solve_time_seconds": 0.0,
+      "cut_dual_solve_time_seconds": 0.0,
+      "pure_solve_time_seconds": 0.030468299984931946,
+      "cuts": 0,
+      "benders_iterations": 0,
+      "peak_rss_mb": 107.06640625,
+      "peak_rss_delta_mb": 7.4921875,
+      "max_constraint_violation": 1.4210854715202004e-14
+    },
+    {
+      "benchmark": "small",
+      "full_milp_variables": 222,
+      "method": "Benders+Gurobi LP",
+      "status": "OPTIMAL",
+      "objective": 97134.72589999999,
+      "final_gap": 5.992466687288754e-16,
+      "total_time_seconds": 0.04765010002302006,
+      "master_solve_time_seconds": 0.03274669998791069,
+      "subproblem_build_time_seconds": 0.0048445999855175614,
+      "subproblem_solve_time_seconds": 0.0015386997838504612,
+      "cut_dual_solve_time_seconds": 0.0,
+      "pure_solve_time_seconds": 0.03428539977176115,
+      "cuts": 9,
+      "benders_iterations": 9,
+      "peak_rss_mb": 107.51953125,
+      "peak_rss_delta_mb": 1.52734375,
+      "max_constraint_violation": 0.0
+    },
+    {
+      "benchmark": "small",
+      "full_milp_variables": 222,
+      "method": "Benders+OR-Tools Flow",
+      "status": "OPTIMAL",
+      "objective": 97134.72589999999,
+      "final_gap": 5.992466687288754e-16,
+      "total_time_seconds": 0.049947199993766844,
+      "master_solve_time_seconds": 0.03443870006594807,
+      "subproblem_build_time_seconds": 0.001206600049044937,
+      "subproblem_solve_time_seconds": 0.0005806999397464097,
+      "cut_dual_solve_time_seconds": 0.0015238000196404755,
+      "pure_solve_time_seconds": 0.036543200025334954,
+      "cuts": 9,
+      "benders_iterations": 9,
+      "peak_rss_mb": 107.86328125,
+      "peak_rss_delta_mb": 1.5234375,
+      "max_constraint_violation": 1.4210854715202004e-14
+    },
+    {
+      "benchmark": "medium",
+      "full_milp_variables": 925,
+      "method": "Full Gurobi MILP",
+      "status": "OPTIMAL",
+      "objective": 184790.31919999988,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.17864649998955429,
+      "master_solve_time_seconds": 0.0,
+      "subproblem_build_time_seconds": 0.0,
+      "subproblem_solve_time_seconds": 0.0,
+      "cut_dual_solve_time_seconds": 0.0,
+      "pure_solve_time_seconds": 0.1737905999762006,
+      "cuts": 0,
+      "benders_iterations": 0,
+      "peak_rss_mb": 109.6171875,
+      "peak_rss_delta_mb": 3.03515625,
+      "max_constraint_violation": 3.694822225952521e-12
+    },
+    {
+      "benchmark": "medium",
+      "full_milp_variables": 925,
+      "method": "Benders+Gurobi LP",
+      "status": "OPTIMAL",
+      "objective": 184790.31920000003,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.12752370000816882,
+      "master_solve_time_seconds": 0.08264590002363548,
+      "subproblem_build_time_seconds": 0.013324300001841038,
+      "subproblem_solve_time_seconds": 0.0045286997919902205,
+      "cut_dual_solve_time_seconds": 0.0,
+      "pure_solve_time_seconds": 0.0871745998156257,
+      "cuts": 11,
+      "benders_iterations": 11,
+      "peak_rss_mb": 109.3359375,
+      "peak_rss_delta_mb": 2.24609375,
+      "max_constraint_violation": 2.842170943040401e-14
+    },
+    {
+      "benchmark": "medium",
+      "full_milp_variables": 925,
+      "method": "Benders+OR-Tools Flow",
+      "status": "OPTIMAL",
+      "objective": 184790.31920000003,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.12364129995694384,
+      "master_solve_time_seconds": 0.0820839999942109,
+      "subproblem_build_time_seconds": 0.005427100171800703,
+      "subproblem_solve_time_seconds": 0.0021622999338433146,
+      "cut_dual_solve_time_seconds": 0.004658699966967106,
+      "pure_solve_time_seconds": 0.08890499989502132,
+      "cuts": 11,
+      "benders_iterations": 11,
+      "peak_rss_mb": 109.20703125,
+      "peak_rss_delta_mb": 2.6171875,
+      "max_constraint_violation": 2.842170943040401e-14
+    },
+    {
+      "benchmark": "large",
+      "full_milp_variables": 1972,
+      "method": "Full Gurobi MILP",
+      "status": "OPTIMAL",
+      "objective": 275123.5296,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.21695159998489544,
+      "master_solve_time_seconds": 0.0,
+      "subproblem_build_time_seconds": 0.0,
+      "subproblem_solve_time_seconds": 0.0,
+      "cut_dual_solve_time_seconds": 0.0,
+      "pure_solve_time_seconds": 0.21020359999965876,
+      "cuts": 0,
+      "benders_iterations": 0,
+      "peak_rss_mb": 112.58984375,
+      "peak_rss_delta_mb": 5.859375,
+      "max_constraint_violation": 5.684341886080802e-14
+    },
+    {
+      "benchmark": "large",
+      "full_milp_variables": 1972,
+      "method": "Benders+Gurobi LP",
+      "status": "OPTIMAL",
+      "objective": 275123.52959999995,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.13080069998977706,
+      "master_solve_time_seconds": 0.06494270003167912,
+      "subproblem_build_time_seconds": 0.028307000000495464,
+      "subproblem_solve_time_seconds": 0.007042800076305866,
+      "cut_dual_solve_time_seconds": 0.0,
+      "pure_solve_time_seconds": 0.07198550010798499,
+      "cuts": 7,
+      "benders_iterations": 7,
+      "peak_rss_mb": 110.9375,
+      "peak_rss_delta_mb": 3.609375,
+      "max_constraint_violation": 2.842170943040401e-14
+    },
+    {
+      "benchmark": "large",
+      "full_milp_variables": 1972,
+      "method": "Benders+OR-Tools Flow",
+      "status": "OPTIMAL",
+      "objective": 275123.52959999995,
+      "final_gap": 0.0,
+      "total_time_seconds": 0.12475389998871833,
+      "master_solve_time_seconds": 0.062137800035998225,
+      "subproblem_build_time_seconds": 0.006015100050717592,
+      "subproblem_solve_time_seconds": 0.002356400014832616,
+      "cut_dual_solve_time_seconds": 0.0072345000808127224,
+      "pure_solve_time_seconds": 0.07172870013164356,
+      "cuts": 7,
+      "benders_iterations": 7,
+      "peak_rss_mb": 110.796875,
+      "peak_rss_delta_mb": 2.93359375,
+      "max_constraint_violation": 2.842170943040401e-14
+    }
+  ],
+  "all_correct": true
+}

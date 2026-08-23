@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Benchmark data and generated solver artifacts stay local.
+dataset/
+Result/
+gurobi_results/
+gurobi_nodefiles/
+*.xlsx
+*.exe
+*.o
+
+# Native build trees and vendored repositories are not part of this increment.
+baseline-5-BRKGA/build/
+baseline-6-7-CS-matheuristics/_runtime/
+brkga_mp_ipr_cpp/

@@ -1,0 +1,53 @@
+{
+  "method": "Fixed BRKGA structure + OR-Tools Flow",
+  "status": "OPTIMAL",
+  "objective": 4458366.8933,
+  "data_load_time_seconds": 27.88114960002713,
+  "total_time_seconds_excluding_data": 18.51640869997209,
+  "end_to_end_time_seconds": 46.39755829999922,
+  "preprocess_time_seconds": 3.497877299960237,
+  "model_build_time_seconds": 2.4528477999847382,
+  "pure_solve_time_seconds": 2.0509184999973513,
+  "solution_recovery_time_seconds": 10.491391999996267,
+  "validation_time_seconds": 0.023361600004136562,
+  "nodes": 10420,
+  "arcs": 1965515,
+  "open_plants": 27,
+  "open_depots": 196,
+  "costs": {
+    "fixed_plants": 512461.74,
+    "fixed_depots": 672828.8800000001,
+    "plant_to_depot": 1507064.9917000001,
+    "depot_to_customer": 1766011.2816,
+    "transport": 3273076.2733000005
+  },
+  "constraint_violations": {
+    "plant_capacity": 9.094947017729282e-13,
+    "depot_capacity": 2.2737367544323206e-13,
+    "depot_flow_balance": 2.2737367544323206e-13,
+    "customer_demand": 3.552713678800501e-15,
+    "u_nonnegative": 0.0,
+    "v_nonnegative": 0.0,
+    "max": 9.094947017729282e-13
+  },
+  "fixed_point": {
+    "decimal_places": 2,
+    "quantity_scale": 100,
+    "unit_cost_scale": 100,
+    "objective_scale": 10000,
+    "lossless": true
+  },
+  "baseline_rss_mb": 226.32421875,
+  "peak_rss_mb": 854.4296875,
+  "peak_rss_delta_mb": 628.10546875,
+  "scope": {
+    "plants": 30,
+    "depots": 250,
+    "customers": 10000,
+    "binary_variables": 280,
+    "continuous_variables": 2507500,
+    "full_milp_variables": 2507780,
+    "full_milp_constraints": 10530
+  },
+  "worker_wall_time_seconds": 46.40064250002615
+}
